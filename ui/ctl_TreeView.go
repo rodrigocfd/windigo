@@ -167,8 +167,8 @@ func (me *TreeView) ItemCount() int {
 //
 // [TVM_GETNEXTITEM]: https://learn.microsoft.com/en-us/windows/win32/controls/tvm-getnextitem
 func (me *TreeView) Roots() []TreeViewItem {
-	roof := TreeViewItem{me, win.HTREEITEM(0)}
-	return roof.Children()
+	root := TreeViewItem{me, win.HTREEITEM(0)}
+	return root.Children()
 }
 
 // Retrieves the selected item, if any, with [TVM_GETNEXTITEM].

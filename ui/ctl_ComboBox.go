@@ -113,29 +113,6 @@ func (me *ComboBox) AddItem(texts ...string) {
 	}
 }
 
-// Retrieves all texts with [CB_GETLBTEXT].
-//
-// [CB_GETLBTEXT]: https://learn.microsoft.com/en-us/windows/win32/controls/cb-getlbtext
-func (me *ComboBox) AllItems() []string {
-	var wBuf wstr.BufDecoder
-	wBuf.Alloc(wstr.BUF_MAX)
-
-	nItems := me.ItemCount()
-	items := make([]string, 0, nItems)
-
-	for i := 0; i < nItems; i++ {
-		nChars, _ := me.Hwnd().SendMessage(co.CB_GETLBTEXTLEN, win.WPARAM(int32(i)), 0)
-		wBuf.AllocAndZero(int(nChars) + 1)
-
-		me.Hwnd().SendMessage(co.CB_GETLBTEXT,
-			win.WPARAM(int32(i)), win.LPARAM(wBuf.Ptr()))
-
-		items = append(items, wBuf.String())
-	}
-
-	return items
-}
-
 // Returns the text currently on display.
 //
 // If the ComboBox doesn't have the co.CBS_DROPDOWNLIST style, the user can type
@@ -178,6 +155,29 @@ func (me *ComboBox) Item(index int) string {
 func (me *ComboBox) ItemCount() int {
 	n, _ := me.Hwnd().SendMessage(co.CB_GETCOUNT, 0, 0)
 	return int(n)
+}
+
+// Retrieves all texts with [CB_GETLBTEXT].
+//
+// [CB_GETLBTEXT]: https://learn.microsoft.com/en-us/windows/win32/controls/cb-getlbtext
+func (me *ComboBox) Items() []string {
+	var wBuf wstr.BufDecoder
+	wBuf.Alloc(wstr.BUF_MAX)
+
+	nItems := me.ItemCount()
+	items := make([]string, 0, nItems)
+
+	for i := 0; i < nItems; i++ {
+		nChars, _ := me.Hwnd().SendMessage(co.CB_GETLBTEXTLEN, win.WPARAM(int32(i)), 0)
+		wBuf.AllocAndZero(int(nChars) + 1)
+
+		me.Hwnd().SendMessage(co.CB_GETLBTEXT,
+			win.WPARAM(int32(i)), win.LPARAM(wBuf.Ptr()))
+
+		items = append(items, wBuf.String())
+	}
+
+	return items
 }
 
 // Returns the last text with [CB_GETLBTEXT].
