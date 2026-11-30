@@ -7,7 +7,6 @@ import (
 	"io"
 	"sort"
 	"strings"
-	"time"
 	"unsafe"
 
 	"github.com/rodrigocfd/windigo/co"
@@ -724,157 +723,6 @@ func PathDirUp(path string) string {
 	}
 }
 
-// Enumerates each file and directory in path.
-//
-// For a recursive search, use [PathEnumDeep].
-//
-// Calls:
-//   - [FindFirstFile]
-//   - [HFIND.FindNextFile]
-//   - [HFIND.FindClose]
-//
-// Example:
-//
-//	paths, _ := win.PathEnum("C:\\Temp")
-func PathEnum(path string) ([]string, error) {
-	files := make([]string, 0, 20) // arbitrary
-	err := PathEnumFunc(path, func(fileInfo *PathEnumInfo) error {
-		files = append(files, fileInfo.Path)
-		return nil
-	})
-	if err != nil {
-		return nil, err
-	}
-	PathSort(files)
-	return files, nil
-}
-
-// Enumerates each file in path, recursively.
-//
-// For a non-recursive search, use [PathEnum].
-//
-// Calls:
-//   - [FindFirstFile]
-//   - [HFIND.FindNextFile]
-//   - [HFIND.FindClose]
-//
-// Example:
-//
-//	paths, _ := win.PathEnumDeep("C:\\Temp")
-func PathEnumDeep(path string) ([]string, error) {
-	files := make([]string, 0, 20) // arbitrary
-	err := PathEnumDeepFunc(path, func(fileInfo *PathEnumInfo) error {
-		files = append(files, fileInfo.Path)
-		return nil
-	})
-	if err != nil {
-		return nil, err
-	}
-	PathSort(files)
-	return files, nil
-}
-
-// Sent to the callback of [PathEnumFunc].
-type PathEnumInfo struct {
-	Path           string // Full path of the file or directory.
-	CreationTime   time.Time
-	LastAccessTime time.Time
-	LastWriteTime  time.Time
-	Size           int  // File size in bytes. Zero if a directory.
-	IsDir          bool // True if a directory.
-}
-
-// Enumerates each file and directory in path, calling fun to each one.
-//
-// Inside fun, return a non-nil error to stop the enumeration. This error will
-// be returned by PathEnumFunc itself.
-//
-// Calls:
-//   - [FindFirstFile]
-//   - [HFIND.FindNextFile]
-//   - [HFIND.FindClose]
-//
-// For a recursive search, use [PathEnumDeepFunc].
-//
-// Example:
-//
-//	_ = win.PathEnumFunc(
-//		"C:\\Temp",
-//		func(fileInfo *win.PathEnumInfo) error {
-//			println(fileInfo.Path)
-//			return nil
-//		},
-//	)
-func PathEnumFunc(path string, fun func(fileInfo *PathEnumInfo) error) error {
-	path = PathTrimBackslash(path) + "\\"
-
-	var wfd WIN32_FIND_DATA
-	hFind, found, err := FindFirstFile(path+"*", &wfd)
-	if err != nil {
-		return fmt.Errorf("PathEnum FindFirstFile: %w", err)
-	} else if !found {
-		return nil // not an error: no files found
-	}
-	defer hFind.FindClose()
-
-	var nfo PathEnumInfo
-	for found {
-		fileNameFound := wfd.CFileName()
-		if fileNameFound != ".." && fileNameFound != "." {
-			att := wfd.DwFileAttributes
-			nfo = PathEnumInfo{
-				Path:           path + fileNameFound,
-				CreationTime:   wfd.FtCreationTime.ToTime(),
-				LastAccessTime: wfd.FtLastWriteTime.ToTime(),
-				LastWriteTime:  wfd.FtLastWriteTime.ToTime(),
-				Size:           wfd.NFileSize(),
-				IsDir:          att != co.FILE_ATTRIBUTE_INVALID && (att&co.FILE_ATTRIBUTE_DIRECTORY) != 0,
-			}
-			if userErr := fun(&nfo); userErr != nil {
-				return userErr // stop the enumeration and return the user error
-			}
-		}
-
-		if found, err = hFind.FindNextFile(&wfd); err != nil {
-			return fmt.Errorf("PathEnum HFIND.FindNextFile: %w", err)
-		}
-	}
-	return nil
-}
-
-// Enumerates each file in path, recursively, calling fun to each one.
-//
-// Inside fun, return a non-nil error to stop the enumeration. This error will
-// be returned by PathEnumFunc itself.
-//
-// Calls:
-//   - [FindFirstFile]
-//   - [HFIND.FindNextFile]
-//   - [HFIND.FindClose]
-//
-// For a non-recursive search, use [PathEnumFunc].
-//
-// Example:
-//
-//	_ = win.PathEnumDeepFunc(
-//		"C:\\Temp",
-//		func(fileInfo *win.PathEnumInfo) error {
-//			println(fileInfo.Path)
-//			return nil
-//		},
-//	)
-func PathEnumDeepFunc(path string, fun func(fileInfo *PathEnumInfo) error) error {
-	return PathEnumFunc(path, func(fileInfo *PathEnumInfo) error {
-		if fileInfo.IsDir {
-			return PathEnumDeepFunc(fileInfo.Path, func(fileInfo *PathEnumInfo) error { // recursively
-				return fun(fileInfo)
-			})
-		} else {
-			return fun(fileInfo)
-		}
-	})
-}
-
 // Returns true if the given file or folder exists. Calls [GetFileAttributes].
 func PathExists(path string) bool {
 	attr, err := GetFileAttributes(path)
@@ -919,7 +767,7 @@ func PathHasExtension(path string, extensions ...string) bool {
 // Returns true if the given path is a folder, and not a file. Calls
 // [GetFileAttributes].
 //
-// Panics on error.
+// If path does not exist, returns false.
 //
 // Example:
 //
@@ -927,23 +775,22 @@ func PathHasExtension(path string, extensions ...string) bool {
 //	isFolder := win.PathIsFolder(tmp)
 func PathIsFolder(path string) bool {
 	attr, err := GetFileAttributes(path)
-	if err != nil {
-		panic(err)
-	}
-	return attr != co.FILE_ATTRIBUTE_INVALID &&
+	return err == nil &&
+		attr != co.FILE_ATTRIBUTE_INVALID &&
 		(attr&co.FILE_ATTRIBUTE_DIRECTORY) != 0
 }
 
 // Returns true if the given file or folder is hidden. Calls
 // [GetFileAttributes].
 //
-// Panics on error.
+// If path does not exist, returns false.
+//
+//	tmp := "C:\\Temp"
+//	isHidden := win.PathIsHidden(tmp)
 func PathIsHidden(path string) bool {
 	attr, err := GetFileAttributes(path)
-	if err != nil {
-		panic(err)
-	}
-	return attr != co.FILE_ATTRIBUTE_INVALID &&
+	return err == nil &&
+		attr != co.FILE_ATTRIBUTE_INVALID &&
 		(attr&co.FILE_ATTRIBUTE_HIDDEN) != 0
 }
 
