@@ -168,7 +168,7 @@ type DISPLAY_DEVICE struct {
 	deviceString [128]uint16
 	StateFlags   co.DISPLAY_DEVICE
 	deviceID     [128]uint16
-	deviceKey    [128]int16
+	deviceKey    [128]uint16
 }
 
 // Sets the internal cb field to the size of the struct, correctly initializing
@@ -189,6 +189,20 @@ func (dd *DISPLAY_DEVICE) DeviceString() string {
 }
 func (dd *DISPLAY_DEVICE) SetDeviceString(val string) {
 	wstr.EncodeToBuf(dd.deviceString[:], val)
+}
+
+func (dd *DISPLAY_DEVICE) DeviceID() string {
+	return wstr.DecodeSlice(dd.deviceID[:])
+}
+func (dd *DISPLAY_DEVICE) SetDeviceID(val string) {
+	wstr.EncodeToBuf(dd.deviceID[:], val)
+}
+
+func (dd *DISPLAY_DEVICE) DeviceKey() string {
+	return wstr.DecodeSlice(dd.deviceKey[:])
+}
+func (dd *DISPLAY_DEVICE) SetDeviceKey(val string) {
+	wstr.EncodeToBuf(dd.deviceKey[:], val)
 }
 
 // [DLGTEMPLATE] struct, with C memory layout.
