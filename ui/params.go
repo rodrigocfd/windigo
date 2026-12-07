@@ -617,14 +617,17 @@ type WmNcPaint struct{ Raw Wm }
 
 func (p WmNcPaint) UpdatedHrgn() win.HRGN { return win.HRGN(p.Raw.WParam) }
 
-// [WM_NCPOINTERDOWN] message handler.
+// Parameters for:
+//   - [WM_NCPOINTERDOWN]
+//   - [WM_NCPOINTERUP]
 //
 // [WM_NCPOINTERDOWN]: https://learn.microsoft.com/en-us/windows/win32/inputmsg/wm-ncpointerdown
-type WmNcPointerDown struct{ Raw Wm }
+// [WM_NCPOINTERUP]: https://learn.microsoft.com/en-us/windows/win32/inputmsg/wm-ncpointerup
+type WmNcPointer struct{ Raw Wm }
 
-func (p WmNcPointerDown) PointerId() uint16 { return p.Raw.WParam.LoWord() }
-func (p WmNcPointerDown) HitTestRet() co.HT { return co.HT(p.Raw.WParam.HiWord()) }
-func (p WmNcPointerDown) Coords() win.POINT { return p.Raw.LParam.MakePoint() }
+func (p WmNcPointer) PointerId() uint16 { return p.Raw.WParam.LoWord() }
+func (p WmNcPointer) HitTestRet() co.HT { return co.HT(p.Raw.WParam.HiWord()) }
+func (p WmNcPointer) Coords() win.POINT { return p.Raw.LParam.MakePoint() }
 
 // [WM_PAINTCLIPBOARD] parameters.
 //

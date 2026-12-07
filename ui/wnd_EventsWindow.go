@@ -1164,9 +1164,19 @@ func (me *WindowEvents) WmNcPaint(fun func(p WmNcPaint)) {
 // [WM_NCPOINTERDOWN] message handler.
 //
 // [WM_NCPOINTERDOWN]: https://learn.microsoft.com/en-us/windows/win32/inputmsg/wm-ncpointerdown
-func (me *WindowEvents) WmNcPointerDown(fun func(p WmNcPointerDown)) {
+func (me *WindowEvents) WmNcPointerDown(fun func(p WmNcPointer)) {
 	me.Wm(co.WM_NCPOINTERDOWN, func(p Wm) uintptr {
-		fun(WmNcPointerDown{p})
+		fun(WmNcPointer{p})
+		return me.defProcVal
+	})
+}
+
+// [WM_NCPOINTERUP] message handler.
+//
+// [WM_NCPOINTERUP]: https://learn.microsoft.com/en-us/windows/win32/inputmsg/wm-ncpointerup
+func (me *WindowEvents) WmNcPointerUp(fun func(p WmNcPointer)) {
+	me.Wm(co.WM_NCPOINTERUP, func(p Wm) uintptr {
+		fun(WmNcPointer{p})
 		return me.defProcVal
 	})
 }
