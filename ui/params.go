@@ -620,9 +620,11 @@ func (p WmNcPaint) UpdatedHrgn() win.HRGN { return win.HRGN(p.Raw.WParam) }
 // Parameters for:
 //   - [WM_NCPOINTERDOWN]
 //   - [WM_NCPOINTERUP]
+//   - [WM_NCPOINTERUPDATE]
 //
 // [WM_NCPOINTERDOWN]: https://learn.microsoft.com/en-us/windows/win32/inputmsg/wm-ncpointerdown
 // [WM_NCPOINTERUP]: https://learn.microsoft.com/en-us/windows/win32/inputmsg/wm-ncpointerup
+// [WM_NCPOINTERUPDATE]: https://learn.microsoft.com/en-us/windows/win32/inputmsg/wm-ncpointerupdate
 type WmNcPointer struct{ Raw Wm }
 
 func (p WmNcPointer) PointerId() uint16 { return p.Raw.WParam.LoWord() }

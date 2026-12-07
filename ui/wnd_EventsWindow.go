@@ -1181,6 +1181,16 @@ func (me *WindowEvents) WmNcPointerUp(fun func(p WmNcPointer)) {
 	})
 }
 
+// [WM_NCPOINTERUPDATE] message handler.
+//
+// [WM_NCPOINTERUPDATE]: https://learn.microsoft.com/en-us/windows/win32/inputmsg/wm-ncpointerupdate
+func (me *WindowEvents) WmNcPointerUpdate(fun func(p WmNcPointer)) {
+	me.Wm(co.WM_NCPOINTERUPDATE, func(p Wm) uintptr {
+		fun(WmNcPointer{p})
+		return me.defProcVal
+	})
+}
+
 // [WM_NCRBUTTONDBLCLK] message handler.
 //
 // [WM_NCRBUTTONDBLCLK]: https://learn.microsoft.com/en-us/windows/win32/inputdev/wm-ncrbuttondblclk
