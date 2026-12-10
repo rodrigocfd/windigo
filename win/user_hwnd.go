@@ -156,9 +156,10 @@ var _user_GetShellWindow *syscall.Proc
 //
 // [WindowFromPhysicalPoint]: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-windowfromphysicalpoint
 func WindowFromPhysicalPoint(pt POINT) HWND {
+	args := pt.syscallArgs()
 	ret, _, _ := syscall.SyscallN(
 		dll.User.Load(&_user_WindowFromPhysicalPoint, "WindowFromPhysicalPoint"),
-		pt.serializeUint64())
+		args...)
 	return HWND(ret)
 }
 
@@ -168,9 +169,10 @@ var _user_WindowFromPhysicalPoint *syscall.Proc
 //
 // [WindowFromPoint]: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-windowfrompoint
 func WindowFromPoint(pt POINT) HWND {
+	args := pt.syscallArgs()
 	ret, _, _ := syscall.SyscallN(
 		dll.User.Load(&_user_WindowFromPoint, "WindowFromPoint"),
-		pt.serializeUint64())
+		args...)
 	return HWND(ret)
 }
 
@@ -258,10 +260,10 @@ var _user_ChangeWindowMessageFilterEx *syscall.Proc
 //
 // [ChildWindowFromPoint]: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-childwindowfrompoint
 func (hWnd HWND) ChildWindowFromPoint(pt POINT) (HWND, bool) {
+	args := append([]uintptr{uintptr(hWnd)}, pt.syscallArgs()...)
 	ret, _, _ := syscall.SyscallN(
 		dll.User.Load(&_user_ChildWindowFromPoint, "ChildWindowFromPoint"),
-		uintptr(hWnd),
-		pt.serializeUint64())
+		args...)
 	if ret == 0 {
 		return HWND(0), false
 	}
@@ -274,12 +276,10 @@ var _user_ChildWindowFromPoint *syscall.Proc
 //
 // [ChildWindowFromPointEx]: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-childwindowfrompointex
 func (hWnd HWND) ChildWindowFromPointEx(pt POINT, flags co.CWP) (HWND, bool) {
+	args := append(append([]uintptr{uintptr(hWnd)}, pt.syscallArgs()...), uintptr(flags))
 	ret, _, _ := syscall.SyscallN(
 		dll.User.Load(&_user_ChildWindowFromPointEx, "ChildWindowFromPointEx"),
-		uintptr(hWnd),
-		uintptr(pt.X),
-		uintptr(pt.Y),
-		uintptr(flags))
+		args...)
 	if ret == 0 {
 		return HWND(0), false
 	}
@@ -383,10 +383,10 @@ var _user_DestroyWindow *syscall.Proc
 //
 // [DragDetect]: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-dragdetect
 func (hWnd HWND) DragDetect(pt POINT) bool {
+	args := append([]uintptr{uintptr(hWnd)}, pt.syscallArgs()...)
 	ret, _, _ := syscall.SyscallN(
 		dll.User.Load(&_user_DragDetect, "DragDetect"),
-		uintptr(hWnd),
-		pt.serializeUint64())
+		args...)
 	return ret != 0
 }
 
@@ -1215,10 +1215,10 @@ var _user_PostMessageW *syscall.Proc
 //
 // [RealChildWindowFromPoint]: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-realchildwindowfrompoint
 func (hWnd HWND) RealChildWindowFromPoint(ptParentClientCoords POINT) HWND {
+	args := append([]uintptr{uintptr(hWnd)}, ptParentClientCoords.syscallArgs()...)
 	ret, _, _ := syscall.SyscallN(
 		dll.User.Load(&_user_RealChildWindowFromPoint, "RealChildWindowFromPoint"),
-		uintptr(hWnd),
-		ptParentClientCoords.serializeUint64())
+		args...)
 	return HWND(ret)
 }
 

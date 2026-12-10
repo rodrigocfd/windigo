@@ -915,10 +915,10 @@ var _user_PostThreadMessageW *syscall.Proc
 //
 // [PtInRect]: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-ptinrect
 func PtInRect(rc RECT, pt POINT) bool {
+	args := append([]uintptr{uintptr(unsafe.Pointer(&rc))}, pt.syscallArgs()...)
 	ret, _, _ := syscall.SyscallN(
 		dll.User.Load(&_user_PtInRect, "PtInRect"),
-		uintptr(unsafe.Pointer(&rc)),
-		pt.serializeUint64())
+		args...)
 	return ret != 0
 }
 

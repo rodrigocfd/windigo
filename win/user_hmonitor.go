@@ -19,10 +19,10 @@ type HMONITOR HANDLE
 //
 // [MonitorFromPoint]: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-monitorfrompoint
 func MonitorFromPoint(pt POINT, flags co.MONITOR) HMONITOR {
+	args := append(pt.syscallArgs(), uintptr(flags))
 	ret, _, _ := syscall.SyscallN(
 		dll.User.Load(&_user_MonitorFromPoint, "MonitorFromPoint"),
-		pt.serializeUint64(),
-		uintptr(flags))
+		args...)
 	return HMONITOR(ret)
 }
 
