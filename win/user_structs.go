@@ -717,14 +717,13 @@ type PAINTSTRUCT struct {
 //
 // Basic point structure, with x and y coordinates.
 //
+// When passed by value to syscalls:
+//   - 32-bit uses two DWORD arguments;
+//   - 64-bit packs two DWORDs into a single uint64 argument.
+//
 // [POINT]: https://learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-point
 type POINT struct {
 	X, Y int32
-}
-
-// Serializes the POINT into uint64, then casts to uintptr.
-func (p *POINT) serializeUint64() uintptr {
-	return uintptr(utl.Make64(uint32(p.X), uint32(p.Y)))
 }
 
 // [POWERBROADCAST_SETTING] struct, with C memory layout.

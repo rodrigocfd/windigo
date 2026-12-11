@@ -15,19 +15,6 @@ import (
 // [display monitor]: https://learn.microsoft.com/en-us/windows/win32/winprog/windows-data-types#hmonitor
 type HMONITOR HANDLE
 
-// [MonitorFromPoint] function.
-//
-// [MonitorFromPoint]: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-monitorfrompoint
-func MonitorFromPoint(pt POINT, flags co.MONITOR) HMONITOR {
-	ret, _, _ := syscall.SyscallN(
-		dll.User.Load(&_user_MonitorFromPoint, "MonitorFromPoint"),
-		pt.serializeUint64(),
-		uintptr(flags))
-	return HMONITOR(ret)
-}
-
-var _user_MonitorFromPoint *syscall.Proc
-
 // [MonitorFromRect] function.
 //
 // [MonitorFromRect]: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-monitorfromrect

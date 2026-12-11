@@ -7,7 +7,61 @@ import (
 
 	"github.com/rodrigocfd/windigo/co"
 	"github.com/rodrigocfd/windigo/internal/dll"
+	"github.com/rodrigocfd/windigo/internal/utl"
 )
+
+// [WindowFromPhysicalPoint] function.
+//
+// [WindowFromPhysicalPoint]: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-windowfromphysicalpoint
+func WindowFromPhysicalPoint(pt POINT) HWND {
+	ret, _, _ := syscall.SyscallN(
+		dll.User.Load(&_user_WindowFromPhysicalPoint, "WindowFromPhysicalPoint"),
+		uintptr(utl.Make64(uint32(pt.X), uint32(pt.Y))))
+	return HWND(ret)
+}
+
+var _user_WindowFromPhysicalPoint *syscall.Proc
+
+// [WindowFromPoint] function.
+//
+// [WindowFromPoint]: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-windowfrompoint
+func WindowFromPoint(pt POINT) HWND {
+	ret, _, _ := syscall.SyscallN(
+		dll.User.Load(&_user_WindowFromPoint, "WindowFromPoint"),
+		uintptr(utl.Make64(uint32(pt.X), uint32(pt.Y))))
+	return HWND(ret)
+}
+
+var _user_WindowFromPoint *syscall.Proc
+
+// [ChildWindowFromPoint] function.
+//
+// [ChildWindowFromPoint]: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-childwindowfrompoint
+func (hWnd HWND) ChildWindowFromPoint(pt POINT) (HWND, bool) {
+	ret, _, _ := syscall.SyscallN(
+		dll.User.Load(&_user_ChildWindowFromPoint, "ChildWindowFromPoint"),
+		uintptr(hWnd),
+		uintptr(utl.Make64(uint32(pt.X), uint32(pt.Y))))
+	if ret == 0 {
+		return HWND(0), false
+	}
+	return HWND(ret), true
+}
+
+var _user_ChildWindowFromPoint *syscall.Proc
+
+// [DragDetect] function.
+//
+// [DragDetect]: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-dragdetect
+func (hWnd HWND) DragDetect(pt POINT) bool {
+	ret, _, _ := syscall.SyscallN(
+		dll.User.Load(&_user_DragDetect, "DragDetect"),
+		uintptr(hWnd),
+		uintptr(utl.Make64(uint32(pt.X), uint32(pt.Y))))
+	return ret != 0
+}
+
+var _user_DragDetect *syscall.Proc
 
 // [GetClassLongPtr] function.
 //
@@ -40,6 +94,19 @@ func (hWnd HWND) GetWindowLongPtr(index co.GWLP) (uintptr, error) {
 }
 
 var _user_GetWindowLongPtrW *syscall.Proc
+
+// [RealChildWindowFromPoint] function.
+//
+// [RealChildWindowFromPoint]: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-realchildwindowfrompoint
+func (hWnd HWND) RealChildWindowFromPoint(ptParentClientCoords POINT) HWND {
+	ret, _, _ := syscall.SyscallN(
+		dll.User.Load(&_user_RealChildWindowFromPoint, "RealChildWindowFromPoint"),
+		uintptr(hWnd),
+		uintptr(utl.Make64(uint32(ptParentClientCoords.X), uint32(ptParentClientCoords.Y))))
+	return HWND(ret)
+}
+
+var _user_RealChildWindowFromPoint *syscall.Proc
 
 // [SetWindowLongPtr] function.
 //
