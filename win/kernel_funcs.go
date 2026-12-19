@@ -3,6 +3,7 @@
 package win
 
 import (
+	"fmt"
 	"strings"
 	"syscall"
 	"time"
@@ -574,6 +575,52 @@ func GetFileAttributes(fileName string) (co.FILE_ATTRIBUTE, error) {
 }
 
 var _kernel_GetFileAttributesW *syscall.Proc
+
+// [GetFirmwareEnvironmentVariableEx] function.
+//
+// The initial buffer size is 32 bytes, and doubles each iteration until there
+// is enough room for the returned data. If sizeHint is greater than zero, it
+// overrides the initial value.
+//
+// [GetFirmwareEnvironmentVariableEx]: https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-getfirmwareenvironmentvariableexw
+func GetFirmwareEnvironmentVariableEx(
+	name string,
+	pGuid *co.GUID,
+	sizeHint int,
+) ([]byte, co.VARIABLE_ATTR, error) {
+	var wName, wGuid wstr.BufEncoder
+	var attr co.VARIABLE_ATTR
+	var buf []byte
+	strGuid := fmt.Sprintf("{%s}", pGuid.String())
+
+	bufSz := 32
+	if sizeHint > 0 {
+		bufSz = sizeHint
+	}
+
+	for {
+		buf = make([]byte, bufSz)
+		ret, _, err := syscall.SyscallN(
+			dll.Kernel.Load(&_kernel_GetFirmwareEnvironmentVariableExW, "GetFirmwareEnvironmentVariableExW"),
+			uintptr(wName.AllowEmpty(name)),
+			uintptr(wGuid.AllowEmpty(strGuid)),
+			uintptr(unsafe.Pointer(&buf[0])),
+			uintptr(uint32(bufSz)),
+			uintptr(unsafe.Pointer(&attr)))
+		if ret == 0 {
+			if wErr := co.ERROR(err); wErr == co.ERROR_INSUFFICIENT_BUFFER {
+				bufSz *= 2 // double the buffer size to try again
+			} else {
+				return nil, co.VARIABLE_ATTR(0), wErr
+			}
+		} else {
+			buf = buf[:ret]
+			return buf, attr, nil
+		}
+	}
+}
+
+var _kernel_GetFirmwareEnvironmentVariableExW *syscall.Proc
 
 // [GetLocalTime] function.
 //

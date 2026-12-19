@@ -1393,6 +1393,23 @@ const (
 	TIME_ZONE_ID_DAYLIGHT TIME_ZONE_ID = 2
 )
 
+// [GetFirmwareEnvironmentVariableEx] and [SetFirmwareEnvironmentVariableEx]
+// attributes.
+//
+// [GetFirmwareEnvironmentVariableEx]: https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-getfirmwareenvironmentvariableexw
+// [SetFirmwareEnvironmentVariableEx]: https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-setfirmwareenvironmentvariableexa
+type VARIABLE_ATTR uint32
+
+const (
+	VARIABLE_ATTR_NON_VOLATILE                          VARIABLE_ATTR = 0x0000_0001
+	VARIABLE_ATTR_BOOTSERVICE_ACCESS                    VARIABLE_ATTR = 0x0000_0002
+	VARIABLE_ATTR_RUNTIME_ACCESS                        VARIABLE_ATTR = 0x0000_0004
+	VARIABLE_ATTR_HARDWARE_ERROR_RECORD                 VARIABLE_ATTR = 0x0000_0008
+	VARIABLE_ATTR_AUTHENTICATED_WRITE_ACCESS            VARIABLE_ATTR = 0x0000_0010
+	VARIABLE_ATTR_TIME_BASED_AUTHENTICATED_WRITE_ACCESS VARIABLE_ATTR = 0x0000_0020
+	VARIABLE_ATTR_APPEND_WRITE                          VARIABLE_ATTR = 0x0000_0040
+)
+
 // [VerifyVersionInfo] dwTypeMask.
 //
 // [VerifyVersionInfo]: https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-verifyversioninfow
