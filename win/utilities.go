@@ -704,6 +704,16 @@ func (me *IniSection) Set(key, value string) {
 	me.Entries = append(me.Entries, IniEntry{key, value}) // key doesn't exist
 }
 
+// Returns the path with its actual upper and lowercase characters. Calls
+// [GetLongPathName].
+func PathCapitalize(path string) string {
+	path2, err := GetLongPathName(path)
+	if err != nil {
+		return path
+	}
+	return wstr.Capitalize(path2)
+}
+
 // Returns the path going one directory above, whether it is a file or folder.
 // If already at the root, the same path is returned.
 func PathDirUp(path string) string {

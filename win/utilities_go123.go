@@ -47,7 +47,7 @@ type PathIterInfo struct {
 //	}
 func PathIter(path string) iter.Seq2[*PathIterInfo, error] {
 	return func(yield func(*PathIterInfo, error) bool) {
-		path = PathTrimBackslash(path) + "\\"
+		path = PathCapitalize(PathTrimBackslash(path)) + "\\"
 		if !PathExists(path) { // FindFirstFile won't deal well with that
 			yield(nil, co.ERROR_PATH_NOT_FOUND)
 			return
