@@ -100,7 +100,7 @@ var _user_DrawTextExW *syscall.Proc
 //
 // [EnumDisplayMonitors]: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-enumdisplaymonitors
 func (hdc HDC) EnumDisplayMonitors(pRcClip *RECT) ([]EnumDisplayMonitorsInfo, error) {
-	pPack := &callbackPack_EnumDisplayMonitors{
+	pPack := &_CallbackPack_EnumDisplayMonitors{
 		arr: make([]EnumDisplayMonitorsInfo, 0),
 	}
 	ret, _, _ := syscall.SyscallN(
@@ -125,7 +125,7 @@ type EnumDisplayMonitorsInfo struct {
 	Rc     RECT
 }
 
-type callbackPack_EnumDisplayMonitors struct{ arr []EnumDisplayMonitorsInfo }
+type _CallbackPack_EnumDisplayMonitors struct{ arr []EnumDisplayMonitorsInfo }
 
 var callback_EnumDisplayMonitors uintptr
 
@@ -133,7 +133,7 @@ func callbackGet_EnumDisplayMonitors() uintptr {
 	if callback_EnumDisplayMonitors == 0 {
 		callback_EnumDisplayMonitors = syscall.NewCallback(
 			func(hMon HMONITOR, hdcMon HDC, rcMon *RECT, lParam LPARAM) uintptr {
-				pPack := (*callbackPack_EnumDisplayMonitors)(unsafe.Pointer(lParam))
+				pPack := (*_CallbackPack_EnumDisplayMonitors)(unsafe.Pointer(lParam))
 				pPack.arr = append(pPack.arr, EnumDisplayMonitorsInfo{hMon, hdcMon, *rcMon})
 				return 1
 			},

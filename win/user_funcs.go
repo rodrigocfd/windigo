@@ -331,7 +331,7 @@ var _user_EnumDisplaySettingsExW *syscall.Proc
 //
 // [EnumThreadWindows]: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-enumthreadwindows
 func EnumThreadWindows(threadId uint32) []HWND {
-	pPack := &callbackPack_EnumThreadWindows{
+	pPack := &_CallbackPack_EnumThreadWindows{
 		arr: make([]HWND, 0),
 	}
 
@@ -344,7 +344,7 @@ func EnumThreadWindows(threadId uint32) []HWND {
 
 var _user_EnumThreadWindows *syscall.Proc
 
-type callbackPack_EnumThreadWindows struct{ arr []HWND }
+type _CallbackPack_EnumThreadWindows struct{ arr []HWND }
 
 var callback_EnumThreadWindows uintptr
 
@@ -352,7 +352,7 @@ func callbackGet_EnumThreadWindows() uintptr {
 	if callback_EnumThreadWindows == 0 {
 		callback_EnumThreadWindows = syscall.NewCallback(
 			func(hWnd HWND, lParam LPARAM) uintptr {
-				pPack := (*callbackPack_EnumThreadWindows)(unsafe.Pointer(lParam))
+				pPack := (*_CallbackPack_EnumThreadWindows)(unsafe.Pointer(lParam))
 				pPack.arr = append(pPack.arr, hWnd)
 				return 1
 			},
@@ -365,7 +365,7 @@ func callbackGet_EnumThreadWindows() uintptr {
 //
 // [EnumWindows]: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-enumwindows
 func EnumWindows() []HWND {
-	pPack := &callbackPack_EnumWindows{
+	pPack := &_CallbackPack_EnumWindows{
 		arr: make([]HWND, 0),
 	}
 
@@ -378,7 +378,7 @@ func EnumWindows() []HWND {
 
 var _user_EnumWindows *syscall.Proc
 
-type callbackPack_EnumWindows struct{ arr []HWND }
+type _CallbackPack_EnumWindows struct{ arr []HWND }
 
 var callback_EnumWindows uintptr
 
@@ -386,7 +386,7 @@ func callbackGet_EnumWindows() uintptr {
 	if callback_EnumWindows == 0 {
 		callback_EnumWindows = syscall.NewCallback(
 			func(hWnd HWND, lParam LPARAM) uintptr {
-				pPack := (*callbackPack_EnumWindows)(unsafe.Pointer(lParam))
+				pPack := (*_CallbackPack_EnumWindows)(unsafe.Pointer(lParam))
 				pPack.arr = append(pPack.arr, hWnd)
 				return 1
 			},

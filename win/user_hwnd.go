@@ -406,7 +406,7 @@ var _user_EndPaint *syscall.Proc
 //
 // [EnumChildWindows]: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-enumchildwindows
 func (hWnd HWND) EnumChildWindows() []HWND {
-	pPack := &callbackPack_EnumChildWindows{
+	pPack := &_CallbackPack_EnumChildWindows{
 		arr: make([]HWND, 0),
 	}
 
@@ -420,7 +420,7 @@ func (hWnd HWND) EnumChildWindows() []HWND {
 
 var _user_EnumChildWindows *syscall.Proc
 
-type callbackPack_EnumChildWindows struct{ arr []HWND }
+type _CallbackPack_EnumChildWindows struct{ arr []HWND }
 
 var callback_EnumChildWindows uintptr
 
@@ -428,7 +428,7 @@ func callbackGet_EnumChildWindows() uintptr {
 	if callback_EnumChildWindows == 0 {
 		callback_EnumChildWindows = syscall.NewCallback(
 			func(hChild HWND, lParam LPARAM) uintptr {
-				pPack := (*callbackPack_EnumChildWindows)(unsafe.Pointer(lParam))
+				pPack := (*_CallbackPack_EnumChildWindows)(unsafe.Pointer(lParam))
 				pPack.arr = append(pPack.arr, hChild)
 				return 1
 			},
