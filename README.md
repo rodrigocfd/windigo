@@ -1,7 +1,7 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/rodrigocfd/windigo.svg)](https://pkg.go.dev/github.com/rodrigocfd/windigo)
 [![GitHub go.mod Go version](https://img.shields.io/github/go-mod/go-version/rodrigocfd/windigo?style=flat-square&color=03a7ed)](https://github.com/rodrigocfd/windigo)
 [![MIT License](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://github.com/rodrigocfd/windigo/blob/master/LICENSE.md)
-[![Lines of code](https://img.shields.io/badge/LoC-60.4k-blue?style=flat-square)](https://github.com/rodrigocfd/windigo)
+[![Lines of code](https://img.shields.io/badge/LoC-60.5k-blue?style=flat-square)](https://github.com/rodrigocfd/windigo)
 
 # Windigo
 
@@ -30,10 +30,10 @@ Native FFI items currently implemented:
 | Handles | 32 |
 | Structs | 218 |
 | Functions | 715 |
-| COM interfaces | 91 |
-| COM methods | 583 |
+| COM interfaces | 92 |
+| COM methods | 586 |
 | Const types | 450 |
-| Const values | 11,339 |
+| Const values | 11,340 |
 
 ## Examples
 
