@@ -28,11 +28,11 @@ func initalGuiSetup() {
 	win.InitCommonControls()
 
 	if win.IsWindows8OrGreater() {
+		// Wine doesn't support SetUserObjectInformation() and returns
+		// INVALID_PARAMETER, and Windows Server 2012 doesn't seem to support
+		// it also. So, we'll just ignore any errors from this call.
+		// https://bugs.winehq.org/show_bug.cgi?id=54951
 		var bVal win.BOOL // SetTimer() safety
-		// Best-effort hardening only: FALSE is recommended, but TRUE (the
-		// default since Windows 2000) is safe to fall back to, so no failure
-		// here may be fatal. Wine returns ERROR_INVALID_PARAMETER; Windows
-		// Server 2012 R2 returns ERROR_INVALID_FUNCTION. Ignore all errors.
 		_ = win.GetCurrentProcess().SetUserObjectInformation(
 			co.UOI_TIMERPROC_EXCEPTION_SUPPRESSION, unsafe.Pointer(&bVal), unsafe.Sizeof(bVal))
 	}
