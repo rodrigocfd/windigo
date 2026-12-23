@@ -72,6 +72,8 @@ func (ed *ELEMDESC) ParmDesc() *PARAMDESC {
 // When [IDispatch.Invoke] remote call fails, the raw EXCEPINFO is converted
 // into this one, then returned as the error.
 //
+// It is also received by [IErrorLog.AddError].
+//
 // Implements error interface.
 //
 // [EXCEPINFO]: https://learn.microsoft.com/en-us/windows/win32/api/oaidl/ns-oaidl-excepinfo
