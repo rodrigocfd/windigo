@@ -30,10 +30,10 @@ Native FFI items currently implemented:
 | Handles | 32 |
 | Structs | 218 |
 | Functions | 715 |
-| COM interfaces | 93 |
-| COM methods | 587 |
-| Const types | 451 |
-| Const values | 11,347 |
+| COM interfaces | 94 |
+| COM methods | 589 |
+| Const types | 452 |
+| Const values | 11,355 |
 
 ## Examples
 
