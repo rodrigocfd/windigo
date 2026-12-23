@@ -100,7 +100,7 @@ func PathIter(path string) iter.Seq2[*PathIterInfo, error] {
 
 // Iterates over all files within path, recursively.
 //
-// For a recursive iteration, use [PathIter].
+// For a non-recursive iteration, use [PathIter].
 //
 // Calls:
 //   - [FindFirstFile]

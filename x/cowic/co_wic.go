@@ -45,6 +45,7 @@ var (
 	IID_IWICBitmapDecoderInfo       = co.IID(co.GUID{0xd8cd007f, 0xd08f, 0x4191, [8]byte{0x9b, 0xfc, 0x23, 0x6e, 0xa7, 0xf0, 0xe4, 0xb5}})
 	IID_IWICBitmapEncoder           = co.IID(co.GUID{0x00000103, 0xa8f2, 0x4877, [8]byte{0xba, 0x0a, 0xfd, 0x2b, 0x66, 0x45, 0xfb, 0x94}})
 	IID_IWICBitmapEncoderInfo       = co.IID(co.GUID{0x94c9b4ee, 0xa09f, 0x4f92, [8]byte{0x8a, 0x1e, 0x4a, 0x9b, 0xce, 0x7e, 0x76, 0xfb}})
+	IID_IWICBitmapFlipRotator       = co.IID(co.GUID{0x5009834f, 0x2d6a, 0x41ce, [8]byte{0x9e, 0x1b, 0x17, 0xc5, 0xaf, 0xf7, 0xa7, 0x82}})
 	IID_IWICBitmapFrameDecode       = co.IID(co.GUID{0x3b16811b, 0x6a43, 0x4ec9, [8]byte{0xa8, 0x13, 0x3d, 0x93, 0x0c, 0x13, 0xb9, 0x40}})
 	IID_IWICBitmapLock              = co.IID(co.GUID{0x00000123, 0xa8f2, 0x4877, [8]byte{0xba, 0x0a, 0xfd, 0x2b, 0x66, 0x45, 0xfb, 0x94}})
 	IID_IWICBitmapSource            = co.IID(co.GUID{0x00000120, 0xa8f2, 0x4877, [8]byte{0xba, 0x0a, 0xfd, 0x2b, 0x66, 0x45, 0xfb, 0x94}})
@@ -297,6 +298,20 @@ const (
 	WICBMP_PAL_FixedGray4       WICBMP_PAL = 0xa
 	WICBMP_PAL_FixedGray16      WICBMP_PAL = 0xb
 	WICBMP_PAL_FixedGray256     WICBMP_PAL = 0xc
+)
+
+// [WICBitmapTransformOptions] enumeration.
+//
+// [WICBitmapTransformOptions]: https://learn.microsoft.com/en-us/windows/win32/api/wincodec/ne-wincodec-wicbitmaptransformoptions
+type WICBMP_TRANS uint32
+
+const (
+	WICBMP_TRANS_Rotate0        WICBMP_TRANS = 0
+	WICBMP_TRANS_Rotate90       WICBMP_TRANS = 0x1
+	WICBMP_TRANS_Rotate180      WICBMP_TRANS = 0x2
+	WICBMP_TRANS_Rotate270      WICBMP_TRANS = 0x3
+	WICBMP_TRANS_FlipHorizontal WICBMP_TRANS = 0x8
+	WICBMP_TRANS_FlipVertical   WICBMP_TRANS = 0x10
 )
 
 // [WICDecodeOptions] enumeration.

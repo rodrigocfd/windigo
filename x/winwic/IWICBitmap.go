@@ -18,7 +18,7 @@ import (
 type IWICBitmap struct{ IWICBitmapSource }
 
 type _IWICBitmapVt struct {
-	utl.IUnknownVt
+	_IWICBitmapSourceVt
 	Lock          uintptr
 	SetPalette    uintptr
 	SetResolution uintptr
