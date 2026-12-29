@@ -95,8 +95,7 @@ func (me *_Layout) Add(parent Parent, hCtrl win.HWND, layout LAY) {
 // Rearrange all children. To be called during WM_SIZE processing.
 func (me *_Layout) Rearrange(parm WmSize) {
 	if len(me.ctrls) == 0 || // no controls to resize
-		parm.Request() == co.SIZE_REQ_MINIMIZED || // window is minimized
-		me.szOrig == parm.ClientAreaSize() { // no change in window size
+		parm.Request() == co.SIZE_REQ_MINIMIZED { // window is minimized
 		return
 	}
 
