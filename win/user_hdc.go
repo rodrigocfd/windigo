@@ -64,7 +64,7 @@ func (hdc HDC) DrawText(text string, pRc *RECT, format co.DT) (int, error) {
 		dll.User.Load(&_user_DrawTextW, "DrawTextW"),
 		uintptr(hdc),
 		uintptr(wText.AllowEmpty(text)),
-		uintptr(int32(len(text))),
+		uintptr(int32(wstr.CountUtf16Len(text))),
 		uintptr(unsafe.Pointer(pRc)),
 		uintptr(format))
 	if ret == 0 {
@@ -84,7 +84,7 @@ func (hdc HDC) DrawTextEx(text string, pRc *RECT, format co.DT, pDtp *DRAWTEXTPA
 		dll.User.Load(&_user_DrawTextExW, "DrawTextExW"),
 		uintptr(hdc),
 		uintptr(wText.AllowEmpty(text)),
-		uintptr(int32(len(text))),
+		uintptr(int32(wstr.CountUtf16Len(text))),
 		uintptr(unsafe.Pointer(pRc)),
 		uintptr(format),
 		uintptr(unsafe.Pointer(pDtp)))

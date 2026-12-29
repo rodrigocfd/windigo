@@ -253,7 +253,7 @@ func (hStd HSTD) WriteConsole(text string) (numCharsWritten int, wErr error) {
 		dll.Kernel.Load(&_kernel_WriteConsoleW, "WriteConsoleW"),
 		uintptr(hStd),
 		uintptr(wText.AllowEmpty(text)),
-		uintptr(uint32(len(text))),
+		uintptr(uint32(wstr.CountUtf16Len(text))),
 		uintptr(unsafe.Pointer(&numWritten32)),
 		0)
 	if ret == 0 {
