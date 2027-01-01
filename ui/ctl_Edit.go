@@ -112,8 +112,8 @@ func (me *Edit) LimitText(maxChars int) *Edit {
 
 // Calls [EM_SETSEL].
 //
-// If the start is 0 and the end is -1, all the text in the edit control is
-// selected. If the start is -1, any current selection is deselected.
+// If start is 0 and end is -1, all the text in the edit control is selected. If start is -1,
+// any current selection is deselected.
 //
 // Returns the same object, so further operations can be chained.
 //
